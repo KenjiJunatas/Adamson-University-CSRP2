@@ -99,6 +99,9 @@ def set_form(values):
             st.session_state["bmi"] = 27.0 if v is None else float(v)
         elif k in ("hypertension", "heart_disease"):
             st.session_state[k] = "Yes" if v == 1 else "No"
+        elif k == "age":
+            # Age is entered in whole years.
+            st.session_state["age"] = int(round(v))
         else:
             st.session_state[k] = v
 
@@ -161,7 +164,9 @@ with tab_screen:
         )
         with st.form("patient"):
             a, b = st.columns(2)
-            a.number_input("Age (years)", min_value=0.0, max_value=110.0, step=1.0, key="age")
+            a.number_input(
+                "Age (years)", min_value=0, max_value=110, step=1, format="%d", key="age"
+            )
             b.selectbox("Sex", ["Female", "Male"], key="gender")
             a.selectbox("Hypertension diagnosis", ["No", "Yes"], key="hypertension")
             b.selectbox("Heart disease diagnosis", ["No", "Yes"], key="heart_disease")

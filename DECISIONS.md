@@ -189,6 +189,13 @@ Last full check: November 25, 2026.
 - **Check:** 25 of 25 passed on the build copy and on the fresh install.
 - **Status:** ✅ Checked.
 
+### C20. Age is entered in whole years
+- **Decision:** the Age box accepts whole numbers only (0 to 110, step 1). The example buttons and Clear form load whole-number ages. The pipeline still receives age as a number, so the model is unchanged.
+- **Why:** patients and intake forms give age in whole years, and the decimals shown before (for example 55.00) only caused confusion.
+- **Trade-off:** infants under 1 year (the dataset has ages such as 0.08) are entered as 0.
+- **Check:** `pytest -q` passed 9 of 9. A Streamlit AppTest run confirmed the box shows 55 by default and 67 for example 9046, a typed 72 is sent to the model as 72.0, and scoring shows no errors.
+- **Status:** ✅ Checked.
+
 ---
 
 ## E. Full notebook run (all 5 phases)

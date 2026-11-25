@@ -54,6 +54,7 @@ To rebuild the included files instead: `python scripts/train_lr.py`.
 | `data/` | The Kaggle Stroke Prediction Dataset CSV |
 | `docs/screenshots/` | Screenshots of the app |
 | `DECISIONS.md` | Every design decision and how it was checked |
+| `docs/DESIGN_DECISIONS.md` | The study's and prototype's design choices and the reasons for each |
 | `CLAUDE.md` | Rules for an AI coding assistant working on this project |
 
 ### Limits
