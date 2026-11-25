@@ -1,0 +1,182 @@
+Dataset loaded successfully from: STROKE_PREDICTION_CDSS/data/stroke_prediction_dataset.csv
+Shape: 5110 rows, 12 columns
+=== LIBRARY VERSION AUDIT ===
+scikit-learn : 1.9.1
+shap         : 0.54.1
+pandas       : 3.1.1
+numpy        : 2.5.5
+joblib       : 1.6.0
+Random Seed  : 42
+Dataset Shape: 5110 rows, 12 columns
+
+--- Data Types & Non-Null Counts ---
+<class 'pandas.DataFrame'>
+RangeIndex: 5110 entries, 0 to 5109
+Data columns (total 12 columns):
+ #   Column             Non-Null Count  Dtype  
+---  ------             --------------  -----  
+ 0   id                 5110 non-null   int64  
+ 1   gender             5110 non-null   str    
+ 2   age                5110 non-null   float64
+ 3   hypertension       5110 non-null   int64  
+ 4   heart_disease      5110 non-null   int64  
+ 5   ever_married       5110 non-null   str    
+ 6   work_type          5110 non-null   str    
+ 7   Residence_type     5110 non-null   str    
+ 8   avg_glucose_level  5110 non-null   float64
+ 9   bmi                4909 non-null   float64
+ 10  smoking_status     5110 non-null   str    
+ 11  stroke             5110 non-null   int64  
+dtypes: float64(3), int64(4), str(5)
+memory usage: 634.7 KB
+None
+
+--- Missing Values Count ---
+id                     0
+gender                 0
+age                    0
+hypertension           0
+heart_disease          0
+ever_married           0
+work_type              0
+Residence_type         0
+avg_glucose_level      0
+bmi                  201
+smoking_status         0
+stroke                 0
+dtype: int64
+
+--- Gender Value Counts ---
+gender
+Female    2994
+Male      2115
+Other        1
+Name: count, dtype: int64
+
+--- Smoking Status Value Counts ---
+smoking_status
+never smoked       1892
+Unknown            1544
+formerly smoked     885
+smokes              789
+Name: count, dtype: int64
+
+--- Target Variable Distribution (stroke) ---
+        Count  Percentage (%)
+stroke                       
+0        4861           95.13
+1         249            4.87
+=== CHI-SQUARE TESTS OF INDEPENDENCE (CATEGORICAL FEATURES) ===
+          Feature  Chi2 Statistic  dof     p-value Significant (p < 0.05)
+0          gender          0.4726    2  7.8955e-01                     No
+1    hypertension         81.6054    1  1.6616e-19                    Yes
+2   heart_disease         90.2596    1  2.0888e-21                    Yes
+3    ever_married         58.9239    1  1.6389e-14                    Yes
+4       work_type         49.1635    4  5.3977e-10                    Yes
+5  Residence_type          1.0816    1  2.9833e-01                     No
+6  smoking_status         29.1473    3  2.0854e-06                    Yes
+=== SUMMARY STATISTICS (CONTINUOUS VARIABLES) ===
+           age  avg_glucose_level      bmi
+count  5110.00            5110.00  4909.00
+mean     43.23             106.15    28.89
+std      22.61              45.28     7.85
+min       0.08              55.12    10.30
+25%      25.00              77.24    23.50
+50%      45.00              91.88    28.10
+75%      61.00             114.09    33.10
+max      82.00             271.74    97.60
+
+=== ANOVA & KRUSKAL-WALLIS TESTS (CONTINUOUS FEATURES) ===
+             Feature  Mean (No Stroke)  Mean (Stroke) Levene p-val Shapiro (Stroke) p-val  ANOVA F-stat ANOVA p-val  Kruskal H-stat Kruskal p-val Significant
+0                age             41.97          67.73   1.0652e-29             3.1737e-13      326.9166  7.0308e-71        318.1166    3.7252e-71         Yes
+1  avg_glucose_level            104.80         132.54   4.6253e-22             1.2320e-13       90.5039  2.7678e-21         34.8074    3.6399e-09         Yes
+2                bmi             28.82          30.47   1.2515e-03             5.2359e-06        8.8265  2.9833e-03         15.0877    1.0263e-04         Yes
+Training set: 4088 rows | Stroke cases: 199 (4.87%)
+Test set:     1022 rows | Stroke cases: 50 (4.89%)
+--- Preprocessing Pipeline Verification ---
+X_train_check shape: (4088, 16) | Remaining NaNs: 0
+X_test_check shape:  (1022, 16) | Remaining NaNs: 0
+First 5 Train row indices: [845, 3744, 4183, 3409, 284]
+First 5 Test row indices:  [3725, 4481, 1545, 1820, 1262]
+Frozen train/test split saved to Drive.
+=== TUNING LOGISTIC REGRESSION (OPTIMIZING ROC-AUC) ===
+Fitting 5 folds for each of 40 candidates, totalling 200 fits
+
+Best LR Cross-Validated ROC-AUC: 0.8395
+Best LR Hyperparameters:         {'classifier__C': 0.01, 'classifier__solver': 'lbfgs', 'imputer__n_neighbors': 5}
+
+=== TUNING RANDOM FOREST (OPTIMIZING ROC-AUC) ===
+Fitting 5 folds for each of 576 candidates, totalling 2880 fits
+
+Best RF Cross-Validated ROC-AUC: 0.8306
+Best RF Hyperparameters:         {'classifier__max_depth': 20, 'classifier__min_samples_leaf': 4, 'classifier__min_samples_split': 2, 'classifier__n_estimators': 300, 'imputer__n_neighbors': 7}
+Computing learning curves on 80% training partition...
+=== Logistic Regression — OOF 10:1 COST THRESHOLD OPTIMIZATION ===
+Frozen Optimal Threshold (tau*): 0.65
+Minimum OOF Clinical Cost:       1358 (FN=77, FP=588)
+OOF Recall: 0.6131 | OOF Specificity: 0.8488 | OOF F2-Score: 0.4050
+
+=== Random Forest — OOF 10:1 COST THRESHOLD OPTIMIZATION ===
+Frozen Optimal Threshold (tau*): 0.40
+Minimum OOF Clinical Cost:       1416 (FN=60, FP=816)
+OOF Recall: 0.6985 | OOF Specificity: 0.7902 | OOF F2-Score: 0.3969
+
+=== WINNING PIPELINES REFITTED ON FULL 80% TRAINING SET (n = 4,088) ===
+Logistic Regression Optimal Params : {'classifier__C': 0.01, 'classifier__solver': 'lbfgs', 'imputer__n_neighbors': 5}
+Logistic Regression Frozen τ*      : 0.65
+
+Random Forest Optimal Params       : {'classifier__max_depth': 20, 'classifier__min_samples_leaf': 4, 'classifier__min_samples_split': 2, 'classifier__n_estimators': 300, 'imputer__n_neighbors': 7}
+Random Forest Frozen τ*            : 0.40
+=== FINAL UNBIASED HOLD-OUT TEST EVALUATION (n = 1,022) ===
+                 Model Frozen τ*  Recall (Sens.)  Specificity  Precision  F2-Score  ROC-AUC  Brier Score  10:1 Clinical Cost  TP  FN (Missed)  FP (Alarms)   TN
+0  Logistic Regression      0.65            0.74       0.8488     0.2011    0.4818   0.8420       0.1670                 277  37           13          147  825
+1        Random Forest      0.40            0.74       0.8076     0.1652    0.4363   0.8233       0.0928                 317  37           13          187  785
+=== PAIRED BOOTSTRAP 95% CONFIDENCE INTERVALS (LR minus RF, n = 1,000) ===
+ROC-AUC Difference (LR - RF): Mean = +0.0181 | 95% CI = [-0.0074, +0.0476] | Significant: No (CI includes 0)
+F2-Score Difference (LR - RF): Mean = +0.0446 | 95% CI = [-0.0184, +0.1105] | Significant: No (CI includes 0)
+SHAP values computed successfully for both Logistic Regression and Random Forest.
+
+--- Global SHAP Summary Plot: Logistic Regression (Winning Model) ---
+
+--- Global SHAP Summary Plot: Random Forest (Challenger Model) ---
+
+=== LOCAL SHAP EXPLANATION FOR HIGH-RISK TRUE POSITIVE PATIENT (Test Row #231) ===
+Raw Patient Clinical Profile:
+    gender   age  hypertension  heart_disease ever_married work_type Residence_type  avg_glucose_level   bmi smoking_status
+220   Male  81.0             1              1          Yes   Private          Urban             250.89  28.1         smokes
+Actual Outcome: Stroke (1) | LR Cost-Weighted Risk Score: 0.9339 (Frozen Threshold τ* = 0.65)
+=== TRIANGULATION: GLOBAL SHAP IMPORTANCE VS. INFERENTIAL STATISTICAL BASELINE ===
+      Parent Feature  LR Mean |SHAP|  RF Mean |SHAP|  LR SHAP Rank  RF SHAP Rank Inferential Test Phase 1 p-value Statistically Significant
+0                age          1.1417          0.2169             1             1   Kruskal-Wallis      3.7252e-71                       Yes
+1  avg_glucose_level          0.1564          0.0667             2             2   Kruskal-Wallis      3.6399e-09                       Yes
+2     smoking_status          0.1104          0.0258             3             5       Chi-Square      2.0854e-06                       Yes
+3       hypertension          0.0603          0.0277             4             4       Chi-Square      1.6616e-19                       Yes
+4     Residence_type          0.0487          0.0086             5             9       Chi-Square      2.9833e-01                        No
+5             gender          0.0204          0.0077             6            10       Chi-Square      7.8955e-01                        No
+6      heart_disease          0.0190          0.0126             7             8       Chi-Square      2.0888e-21                       Yes
+7       ever_married          0.0149          0.0187             8             7       Chi-Square      1.6389e-14                       Yes
+8          work_type          0.0129          0.0257             9             6       Chi-Square      5.3977e-10                       Yes
+9                bmi          0.0071          0.0418            10             3   Kruskal-Wallis      1.0263e-04                       Yes
+=== STREAMLIT CDSS ARTIFACTS EXPORTED SUCCESSFULLY ===
+Saved: optimal_stroke_pipeline.pkl    (580.36 KB) -> STROKE_PREDICTION_CDSS/artifacts/optimal_stroke_pipeline.pkl
+Saved: shap_background_lr.pkl         (511.24 KB) -> STROKE_PREDICTION_CDSS/artifacts/shap_background_lr.pkl
+Saved: cdss_config.json               (1.21 KB) -> STROKE_PREDICTION_CDSS/artifacts/cdss_config.json
+=== COMPARISON DF ===
+| Model               |   Frozen τ* |   Recall (Sens.) |   Specificity |   Precision |   F2-Score |   ROC-AUC |   Brier Score |   10:1 Clinical Cost |   TP |   FN (Missed) |   FP (Alarms) |   TN |
+|:--------------------|------------:|-----------------:|--------------:|------------:|-----------:|----------:|--------------:|---------------------:|-----:|--------------:|--------------:|-----:|
+| Logistic Regression |        0.65 |             0.74 |        0.8488 |      0.2011 |     0.4818 |    0.842  |        0.167  |                  277 |   37 |            13 |           147 |  825 |
+| Random Forest       |        0.4  |             0.74 |        0.8076 |      0.1652 |     0.4363 |    0.8233 |        0.0928 |                  317 |   37 |            13 |           187 |  785 |
+
+=== TRIANGULATION DF ===
+| Parent Feature    |   LR Mean |SHAP| |   RF Mean |SHAP| |   LR SHAP Rank |   RF SHAP Rank | Inferential Test   |   Phase 1 p-value | Statistically Significant   |
+|:------------------|-----------------:|-----------------:|---------------:|---------------:|:-------------------|------------------:|:----------------------------|
+| age               |           1.1417 |           0.2169 |              1 |              1 | Kruskal-Wallis     |        3.7252e-71 | Yes                         |
+| avg_glucose_level |           0.1564 |           0.0667 |              2 |              2 | Kruskal-Wallis     |        3.6399e-09 | Yes                         |
+| smoking_status    |           0.1104 |           0.0258 |              3 |              5 | Chi-Square         |        2.0854e-06 | Yes                         |
+| hypertension      |           0.0603 |           0.0277 |              4 |              4 | Chi-Square         |        1.6616e-19 | Yes                         |
+| Residence_type    |           0.0487 |           0.0086 |              5 |              9 | Chi-Square         |        0.29833    | No                          |
+| gender            |           0.0204 |           0.0077 |              6 |             10 | Chi-Square         |        0.78955    | No                          |
+| heart_disease     |           0.019  |           0.0126 |              7 |              8 | Chi-Square         |        2.0888e-21 | Yes                         |
+| ever_married      |           0.0149 |           0.0187 |              8 |              7 | Chi-Square         |        1.6389e-14 | Yes                         |
+| work_type         |           0.0129 |           0.0257 |              9 |              6 | Chi-Square         |        5.3977e-10 | Yes                         |
+| bmi               |           0.0071 |           0.0418 |             10 |              3 | Kruskal-Wallis     |        0.00010263 | Yes                         |

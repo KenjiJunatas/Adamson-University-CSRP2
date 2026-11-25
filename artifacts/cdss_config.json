@@ -1,0 +1,74 @@
+{
+    "winning_model": "Logistic Regression (L2-Regularized, Balanced)",
+    "frozen_threshold_tau": 0.65,
+    "clinical_cost_matrix": {
+        "C_FN": 10,
+        "C_FP": 1
+    },
+    "best_hyperparameters": {
+        "classifier__C": 0.01,
+        "classifier__solver": "lbfgs",
+        "imputer__n_neighbors": 5
+    },
+    "clean_feature_names": [
+        "age",
+        "avg_glucose_level",
+        "bmi",
+        "gender_Male",
+        "gender_Other",
+        "hypertension_1",
+        "heart_disease_1",
+        "ever_married_Yes",
+        "work_type_Never_worked",
+        "work_type_Private",
+        "work_type_Self-employed",
+        "work_type_children",
+        "Residence_type_Urban",
+        "smoking_status_formerly smoked",
+        "smoking_status_never smoked",
+        "smoking_status_smokes"
+    ],
+    "holdout_metrics": {
+        "roc_auc": 0.842,
+        "f2_score": 0.4818,
+        "recall_sensitivity": 0.74,
+        "specificity": 0.8488,
+        "precision": 0.2011,
+        "brier_score": 0.167,
+        "clinical_cost_10_to_1": 277
+    },
+    "library_versions": {
+        "scikit_learn": "1.9.1",
+        "shap": "0.54.1",
+        "pandas": "3.1.1",
+        "numpy": "2.5.5",
+        "joblib": "1.6.0"
+    },
+    "holdout_confusion": {
+        "TP": 37,
+        "FN": 13,
+        "FP": 147,
+        "TN": 825
+    },
+    "cv_best_roc_auc": 0.8395,
+    "oof_min_cost": 1358,
+    "n_train": 4088,
+    "n_train_stroke": 199,
+    "n_test": 1022,
+    "n_test_stroke": 50,
+    "dataset_sha256": "644d473b05d2797006bd94865e4f8bb057f0c721617911613c82c8fcfc707420",
+    "training_ranges": {
+        "age": [
+            0.08,
+            82.0
+        ],
+        "avg_glucose_level": [
+            55.12,
+            271.74
+        ],
+        "bmi": [
+            10.3,
+            97.6
+        ]
+    }
+}
