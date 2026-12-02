@@ -78,12 +78,7 @@ WORK_LABEL = {
     "Never_worked": "Never worked",
 }
 SMOKE = ["never smoked", "formerly smoked", "smokes", "Unknown"]
-SMOKE_LABEL = {
-    "never smoked": "Never smoked",
-    "formerly smoked": "Formerly smoked",
-    "smokes": "Currently smokes",
-    "Unknown": "Unknown / not asked",
-}
+SMOKE_LABEL = core.SMOKING_DISPLAY
 
 DEFAULTS = dict(
     gender="Female", age=55.0, hypertension=0, heart_disease=0, ever_married="Yes",
@@ -177,7 +172,7 @@ with tab_screen:
             st.markdown("**Measurements**")
             a, b = st.columns(2)
             a.number_input(
-                "Average glucose (mg/dL)", min_value=40.0, max_value=400.0, step=0.5,
+                "Average blood glucose level (mg/dL)", min_value=40.0, max_value=400.0, step=0.5,
                 key="avg_glucose_level",
             )
             b.number_input(
@@ -207,6 +202,7 @@ with tab_screen:
             {
                 "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 **{k: (np.nan if v is None else v) for k, v in patient.items()},
+                "smoking_status": core.SMOKING_DISPLAY.get(patient["smoking_status"]),
                 "risk_score": round(res.score, 4),
                 "threshold": TAU,
                 "flag": "Flag for follow-up" if res.flagged else "No flag",
@@ -311,7 +307,9 @@ with tab_log:
     if not log:
         st.info("No patients checked yet in this session.")
     else:
-        df_log = pd.DataFrame(log)
+        df_log = pd.DataFrame(log).rename(
+            columns={**core.LABELS, "time": "Time", "risk_score": "Risk score", "threshold": "Threshold", "flag": "Result"}
+        )
         st.dataframe(df_log, width="stretch", hide_index=True)
         buf = io.StringIO()
         df_log.to_csv(buf, index=False)

@@ -196,6 +196,13 @@ Last full check: November 25, 2026.
 - **Check:** `pytest -q` passed 9 of 9. A Streamlit AppTest run confirmed the box shows 55 by default and 67 for example 9046, a typed 72 is sent to the model as 72.0, and scoring shows no errors.
 - **Status:** ✅ Checked.
 
+### C21. Clinical wording from the validating physician
+- **Decision:** the app uses the validating physician's terms. "Average glucose" became "Average blood glucose level." Smoking status now shows "Non-smoker," "Former smoker" and "Current smoker" instead of "Never smoked," "Formerly smoked" and "Currently smokes." The session log columns use the same readable labels.
+- **Why:** these are the terms clinicians use with patients and in records, so the screen reads the way a doctor expects.
+- **Scope:** display only. The model still receives the dataset's own values ("never smoked," "formerly smoked," "smokes," "Unknown"), so the pipeline, threshold and every result are unchanged.
+- **Check:** `pytest -q` passed 9 of 9. A browser check confirmed the new dropdown options, the field label, the SHAP bar labels, the explanation sentence and the session log headers.
+- **Status:** ✅ Checked.
+
 ---
 
 ## E. Full notebook run (all 5 phases)

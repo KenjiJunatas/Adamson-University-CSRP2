@@ -49,7 +49,7 @@ PARENTS = [
 
 LABELS = {
     "age": "Age",
-    "avg_glucose_level": "Average glucose",
+    "avg_glucose_level": "Average blood glucose level",
     "bmi": "BMI",
     "gender": "Sex",
     "hypertension": "Hypertension",
@@ -58,6 +58,15 @@ LABELS = {
     "work_type": "Work type",
     "Residence_type": "Residence",
     "smoking_status": "Smoking status",
+}
+
+# Wording for smoking status shown to users, as suggested by the validating
+# physician. The model still receives the dataset's own values (the keys).
+SMOKING_DISPLAY = {
+    "never smoked": "Non-smoker",
+    "formerly smoked": "Former smoker",
+    "smokes": "Current smoker",
+    "Unknown": "Unknown / not asked",
 }
 
 # Ranges seen in the training data (used only for warnings if the config
@@ -195,6 +204,8 @@ def display_value(feature, patient):
         return "Not measured (estimated)"
     if feature in ("hypertension", "heart_disease"):
         return "Yes" if int(v) == 1 else "No"
+    if feature == "smoking_status":
+        return SMOKING_DISPLAY.get(v, str(v))
     if isinstance(v, float):
         return f"{v:g}"
     return str(v)
