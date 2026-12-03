@@ -1,0 +1,12 @@
+# Prototype display settings (read when run_app.bat starts the app from this folder)
+
+[client]
+# Hide the top-right menu (theme picker, rerun, print, record screen) and the Deploy button.
+toolbarMode = "minimal"
+
+[theme]
+# Always use the light theme, even if the computer or browser is set to dark mode.
+base = "light"
+
+[browser]
+gatherUsageStats = false
